@@ -26,7 +26,7 @@ MODEL_PATH = "cassava_5class_finetuned.keras"
 CLASS_NAMES = [
     "Bacterial Blight",
     "Brown Streak Disease",
-    "Green Mottle (associated with green mite damage)",
+    "Green Mottle",
     "Healthy",
     "Mosaic Disease"
 ]
