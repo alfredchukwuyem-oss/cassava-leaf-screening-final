@@ -11,13 +11,20 @@ st.set_page_config(
 )
 
 st.title("🌿 Cassava Leaf Disease Screening System")
+
 st.write(
-    "Upload a cassava leaf image to screen it for possible bacterial blight, "
+    "Upload a cassava leaf image to screen for possible bacterial blight, "
     "brown streak disease, green mottle, mosaic disease, or a healthy leaf."
 )
+
 st.caption(
-    "This tool gives a preliminary result only. It was trained on images "
-    "from Uganda and has not yet been validated on Nigerian farms."
+    "This tool provides preliminary screening results only. It was developed "
+    "using cassava leaf images from Uganda and has not yet been validated "
+    "using images collected from Nigerian farms."
+)
+
+st.caption(
+    "Maximum file size: 200 MB per image. Supported formats: JPG, JPEG and PNG."
 )
 
 MODEL_PATH = "cassava_5class_finetuned.keras"
@@ -33,9 +40,11 @@ CLASS_NAMES = [
 
 LOW_CONFIDENCE = 60.0  # percent
 
+
 @st.cache_resource
 def load_model():
     return tf.keras.models.load_model(MODEL_PATH)
+
 
 model = load_model()
 
@@ -83,13 +92,13 @@ if uploaded_file is not None:
 
         if predicted_index == 3:
             st.warning(
-                "A healthy result does not guarantee the leaf is free from "
-                "disease or pest damage. If you still see unusual symptoms, "
-                "please consult an agricultural extension officer."
+                "The model classified this image as healthy. However, this "
+                "does not guarantee that the plant is free from disease. "
+                "If you notice unusual symptoms, consult an agricultural "
+                "extension officer or plant-health expert."
             )
         else:
             st.warning(
-                "Possible disease or pest damage detected. Please consult an "
-                "agricultural extension officer or plant-health expert for "
-                "confirmation."
+                "Possible disease detected. Please consult an agricultural "
+                "extension officer or plant-health expert for confirmation."
             )
